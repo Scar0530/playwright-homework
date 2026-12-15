@@ -10,71 +10,37 @@ import org.testng.annotations.Test;
         @Test
         public void multipleContextsTest() {
 
-            Playwright playwright = null;
-            Browser browser = null;
-            BrowserContext context1 = null;
-            BrowserContext context2 = null;
+
+            Playwright playwright = Playwright.create();
+
+            Browser browser = playwright.chromium().launch(
+                    new BrowserType.LaunchOptions()
+                            .setHeadless(false)
+                            .setSlowMo(200)
+                            .setArgs(java.util.Arrays.asList("--window-size=1280,800"))
+            );
+
+            BrowserContext context1 = browser.newContext();
+            BrowserContext context2 = browser.newContext();
 
             try {
-
-                // Initialize Playwright
-                playwright = Playwright.create();
-
-                // Launch one Chromium browser
-                browser = playwright.chromium().launch(
-                        new BrowserType.LaunchOptions()
-                                .setHeadless(false)
-                );
-
-                // Create two separate BrowserContexts
-                context1 = browser.newContext();
-                context2 = browser.newContext();
-
-                // Create one Page in each Context
                 Page page1 = context1.newPage();
                 Page page2 = context2.newPage();
 
-                // Navigate both Pages
                 page1.navigate(Constants.EXAMPLE_URL);
                 page2.navigate(Constants.EXAMPLE_URL);
 
-                // Verify both page titles
-                Assert.assertEquals(
-                        page1.title(),
-                        Constants.EXAMPLE_TITLE
-                );
+                Assert.assertEquals(page1.title(), Constants.EXAMPLE_TITLE);
+                Assert.assertEquals(page2.title(), Constants.EXAMPLE_TITLE);
 
-                Assert.assertEquals(
-                        page2.title(),
-                        Constants.EXAMPLE_TITLE
-                );
-
-                // Verify that Pages belong to different Contexts
-                Assert.assertNotSame(
-                        page1.context(),
-                        page2.context(),
-                        "Both Pages belong to the same BrowserContext!"
-                );
+                Assert.assertNotSame(page1.context(), page2.context());
 
             } finally {
-
-                // Close both Contexts and Browser
-                if (context1 != null) {
-                    context1.close();
-                }
-
-                if (context2 != null) {
-                    context2.close();
-                }
-
-                if (browser != null) {
-                    browser.close();
-                }
-
-                if (playwright != null) {
-                    playwright.close();
-                }
+                context1.close();
+                context2.close();
+                browser.close();
+                playwright.close();
             }
         }
-    }
+        }
 

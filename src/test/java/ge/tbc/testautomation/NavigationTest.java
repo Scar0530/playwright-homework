@@ -26,31 +26,24 @@ import org.testng.annotations.*;
         @Test
         public void navigationTest() {
 
-            // Navigate to homepage
             page.navigate(Constants.INTERNET_URL);
 
-            // Navigate directly to login page
             page.navigate(Constants.LOGIN_URL);
 
-            // Verify login URL
             Assert.assertEquals(
                     page.url(),
                     Constants.LOGIN_URL
             );
 
-            // Browser Back action
             page.goBack();
 
-            // Verify homepage URL
             Assert.assertEquals(
                     page.url(),
                     Constants.INTERNET_URL
             );
 
-            // Browser Forward action
             page.goForward();
 
-            // Verify login URL again
             Assert.assertEquals(
                     page.url(),
                     Constants.LOGIN_URL

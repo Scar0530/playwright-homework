@@ -19,7 +19,7 @@ import org.testng.annotations.*;
             browser = playwright.chromium().launch(
                     new BrowserType.LaunchOptions()
                             .setHeadless(false)
-                            .setSlowMo(200)
+                            .setSlowMo(2000)
                             .setArgs(
                                     java.util.List.of("--window-size=1280,800")
                             )
@@ -57,15 +57,11 @@ import org.testng.annotations.*;
 
             page.navigate(Constants.PRACTICE_URL);
 
-            // Enter Pliers in the search field
-            page.locator("[data-test='search-input']")
-                    .fill(Constants.SEARCH_TEXT);
+            page.locator("[data-test='search-query']").fill(Constants.SEARCH_TEXT);
 
-            // Click the Search button
-            page.locator("[data-test='search-submit']")
+            page.locator("[data-test='search-query']")
                     .click();
 
-            // Count matching products
             Locator products = page.locator("[data-test='product-name']");
 
             products.first().waitFor();
