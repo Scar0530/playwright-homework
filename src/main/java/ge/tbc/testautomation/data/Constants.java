@@ -22,6 +22,25 @@ public class Constants {
     public static final String EXAMPLE_TITLE =
             "Example Domain";
 
+    public static final String DEMOQA_URL =
+            "https://demoqa.com/automation-practice-form";
+
+    public static final String DEMOQA_FIRST_NAME = "John";
+
+    public static final String DEMOQA_LAST_NAME = "Doe";
+
+    public static final String DEMOQA_EMAIL = "john.doe@example.com";
+
+    public static final String DEMOQA_MOBILE = "1234567890";
+
+    public static final String DEMOQA_HOBBY = "Reading";
+
+    public static final String DEMOQA_ADDRESS = "Tbilisi, Georgia";
+
+    public static final String DEMOQA_STUDENT_NAME = DEMOQA_FIRST_NAME + " " + DEMOQA_LAST_NAME;
+
+    public static final String DEMOQA_SUCCESS_MESSAGE = "Thanks for submitting the form";
+
     private Constants() {
         // Prevent object creation
     }
