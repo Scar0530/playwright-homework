@@ -2,12 +2,15 @@ package ge.tbc.testautomation;
 
 import com.microsoft.playwright.*;
 import ge.tbc.testautomation.data.Constants;
+import io.qameta.allure.Allure;
+import org.testng.ITestResult;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 
 import javax.naming.Context;
+import java.io.ByteArrayInputStream;
 
 public class BaseTest {
     protected Playwright playwright;
@@ -34,8 +37,28 @@ public class BaseTest {
         page.navigate(Constants.DEMOQA_URL);
     }
 
-    @AfterMethod
-    public void tearDownMethod() {
+    @AfterMethod(alwaysRun = true)
+    public void tearDownMethod(ITestResult result) {
+        try {
+            if (result.getStatus() == ITestResult.FAILURE && page != null) {
+                byte[] screenshot = page.screenshot(
+                        new Page.ScreenshotOptions().setFullPage(true)
+                );
+
+                Allure.addAttachment(
+                        "Failure Screenshot",
+                        "image/png",
+                        new ByteArrayInputStream(screenshot),
+                        ".png"
+                );
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (context != null) {
+                context.close();
+            }
+        }
         if (page != null) {
             page.close();
         }
@@ -45,7 +68,7 @@ public class BaseTest {
         }
     }
 
-    @AfterClass
+    @AfterClass(alwaysRun = true)
     public void tearDown() {
         if (browser != null) {
             browser.close();

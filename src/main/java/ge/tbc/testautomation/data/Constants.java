@@ -41,6 +41,12 @@ public class Constants {
 
     public static final String DEMOQA_SUCCESS_MESSAGE = "Thanks for submitting the form";
 
+    public static final String ECOMMERCE_URL = "https://ecommerce-playground.lambdatest.io/";
+
+    public static final String ECOMMERCE_SEARCH_PRODUCT = "iPhone";
+
+    public static final String ECOMMERCE_UNKNOWN_PRODUCT = "TBC-NoSuchProduct-84721";
+
     private Constants() {
         // Prevent object creation
     }
