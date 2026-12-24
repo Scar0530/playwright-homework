@@ -8,5 +8,5 @@ public class BrowserContextsPage {
     public final String sampleHeading = "#sampleHeading";
 
     // Browser Windows page
-    public final String newTabButton = "#tabButton";
+    public final String     newTabButton = "#tabButton";
 }
