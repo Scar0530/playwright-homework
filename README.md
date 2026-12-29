@@ -51,3 +51,31 @@ mvn clean test -Dtest=CartPersistenceTest,RemoveLastCartItemTest,CartQuantityUpd
 
 - A: `catalogAvailability` is in `smoke` and `regression`, so it runs twice. `catalogExport` is also `slow`, which Fast smoke excludes, so it runs once. `@BeforeTest` runs 2 times, `@BeforeMethod` and `@AfterMethod` 4 times each.
 - B: `priority` only sets the order. `dependsOnGroups` and `dependsOnMethods` skip a test when its dependency fails. The `checkStock` failure in the out-of-stock run is intentional.
+
+TestNG2
+
+### Run commands
+
+Retry Tests
+```
+mvn test -Dtest=CatalogRetryTest -Ddemo.successOnAttempt=3
+mvn test -Dtest=CatalogRetryTest -Ddemo.successOnAttempt=4
+```
+
+Cross-browser Execution
+```
+mvn test -Dsurefire.suiteXmlFiles=src/test/resources/testng2-cross-browser.xml
+```
+
+Cross-browser Parallel
+```
+mvn test -Dsurefire.suiteXmlFiles=src/test/resources/testng2-parallel.xml
+```
+Cross-devices
+```
+mvn test -Dsurefire.suiteXmlFiles=src/test/resources/testng2-cross-devices.xml
+```
+
+- A failed assertion usually means a real defect, so retrying it can hide the bug.
+- TestNG retry reruns the whole test method. Playwright auto-waiting waits for one action or assertion inside the same run.
+- 
