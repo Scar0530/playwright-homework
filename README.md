@@ -21,3 +21,33 @@ Homework 4
    იმისთვის, რომ Popup-ის ან Dialog-ის გამოჩენის მოვლენა არ გამოგვრჩეს.
 4. რა ემართება დროებით Download ფაილს BrowserContext-ის დახურვისას? 
    დროებითი ფაილი იშლება. მის შესანარჩუნებლად ვიყენებთ download.saveAs() მეთოდს.
+
+TestNG1
+
+CartQuantityUpdateTest-ში საიტის ბაგის გამო ბოლო ტესტი ფეილდება. დავურთავ Screenshot-ებს PR-შიც.
+
+### Run commands
+
+A: Catalog groups (XML suite)
+```
+mvn clean test -Dsurefire.suiteXmlFiles=src/test/resources/testng1-catalog.xml
+```
+
+B: Checkout flow (normal / out of stock)
+```
+mvn clean test -Dtest=CheckoutFlowTest
+mvn clean test -Dtest=CheckoutFlowTest -Ddemo.outOfStock=true
+```
+
+C: Cart scenarios
+```
+mvn clean test -Dtest=CartPersistenceTest
+mvn clean test -Dtest=RemoveLastCartItemTest
+mvn clean test -Dtest=CartQuantityUpdateTest
+mvn clean test -Dtest=CartPersistenceTest,RemoveLastCartItemTest,CartQuantityUpdateTest
+```
+
+### Notes
+
+- A: `catalogAvailability` is in `smoke` and `regression`, so it runs twice. `catalogExport` is also `slow`, which Fast smoke excludes, so it runs once. `@BeforeTest` runs 2 times, `@BeforeMethod` and `@AfterMethod` 4 times each.
+- B: `priority` only sets the order. `dependsOnGroups` and `dependsOnMethods` skip a test when its dependency fails. The `checkStock` failure in the out-of-stock run is intentional.

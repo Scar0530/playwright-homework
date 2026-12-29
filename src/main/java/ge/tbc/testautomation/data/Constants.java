@@ -58,6 +58,22 @@ public class Constants {
 
     public static final String UPLOAD_DOWNLOAD_URL = "https://demoqa.com/upload-download";
 
+        public static final String FRUITS_URL = "https://demo.playwright.dev/api-mocking";
+
+    public static final String FRUITS_API = "**/api/v1/fruits";
+
+    public static final String TBC_CONTENT_URL = "https://apigw.tbcbank.ge/api/v1/sites/pages/GUqiOzYSjyg8jPpvBdYST?locale=en-US";
+
+    public static final String TBC_ORIGINAL_TEXT = "Become a TBC customer in  30 seconds";
+
+    public static final String TBC_URL = "https://tbcbank.ge/en";
+
+    public static final String TBC_MOCK_TEXT = "Automation Academy Demo";
+
+    public static final String TBC_ORIGINAL_HEADING = "TBC is a technology driven company that cares about its customers and makes their lives easier.";
+
+    public static final String TRACE_PATH = "target/traces/failed-request.zip";
+
     private Constants() {
         // Prevent object creation
     }

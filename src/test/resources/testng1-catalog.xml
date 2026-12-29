@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Catalog suite">
+    <test name="Fast smoke">
+        <groups>
+            <run>
+                <include name="smoke"/>
+                <exclude name="slow"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="ge.tbc.testautomation.testng1.tests.CatalogGroupsTest"/>
+        </classes>
+    </test>
+    <test name="Full regression">
+        <groups>
+            <run>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="ge.tbc.testautomation.testng1.tests.CatalogGroupsTest"/>
+        </classes>
+    </test>
+</suite>

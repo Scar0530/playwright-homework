@@ -34,7 +34,6 @@ public class BaseTest {
         context = browser.newContext();
         page = context.newPage();
 
-        page.navigate(Constants.DEMOQA_URL);
     }
 
     @AfterMethod(alwaysRun = true)
